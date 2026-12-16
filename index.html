@@ -85,7 +85,7 @@
    ===================================================================== */
 :root{
   --desk:#E8E9E5; --paper:#FFFFFF; --ink:#151515; --text:#262827; --muted:#5D605E;
-  --rule:#D9DAD5; --rule-strong:#151515; --teal:#0F5C68; --teal-soft:#E4EEEF; --mark:#F5DA66;
+  --rule:#D9DAD5; --rule-strong:#151515; --teal:#0F5C68; --teal-soft:#E4EEEF; --mark:#F5DA66; --bar-mkt:#8C918E;
   --serif:"Newsreader","Noto Serif TC",Georgia,"Times New Roman",serif;
   --sans:"Archivo","Noto Sans TC",system-ui,-apple-system,"Segoe UI",sans-serif;
   --pad:40px;
@@ -93,7 +93,7 @@
 }
 html[data-theme="dark"]{
   --desk:#0C0F10; --paper:#151A1C; --ink:#EEF0ED; --text:#D5D9D6; --muted:#A3AAA8;
-  --rule:#2B3335; --rule-strong:#C9CECB; --teal:#6CC0CB; --teal-soft:rgba(108,192,203,.12); --mark:rgba(245,218,102,.42);
+  --rule:#2B3335; --rule-strong:#C9CECB; --teal:#6CC0CB; --teal-soft:rgba(108,192,203,.12); --mark:rgba(245,218,102,.42); --bar-mkt:#7E8683;
   color-scheme:dark;
 }
 html:lang(zh-Hant){
@@ -240,14 +240,15 @@ html:lang(zh-Hant) .bul li::before{top:.8em}
   .kpis div:nth-child(-n+2){border-top:0}
 }
 .fig{margin:28px 0 0}
-.chart{display:block;width:100%;height:auto}
-.chart .g{stroke:var(--rule);stroke-width:1}
-.chart .t{font:500 11px "Archivo",sans-serif;fill:var(--muted);text-anchor:middle}
-.chart text.t[text-anchor="end"]{text-anchor:end}
-.chart .l{fill:none;stroke:var(--teal);stroke-width:2;stroke-linejoin:round}
-.chart .a{fill:var(--teal-soft)}
-.chart .p{fill:var(--teal)}
-.chart .v{font:700 12px "Archivo",sans-serif;fill:var(--ink)}
+.cmp{width:100%;border-collapse:collapse;font:14px/1.35 var(--sans);font-stretch:85%;color:var(--text)}
+.cmp th,.cmp td{padding:9px 10px 9px 0;border-bottom:1px solid var(--rule);text-align:left;vertical-align:middle}
+.cmp thead th{padding-top:0;border-bottom:1.5px solid var(--rule-strong);font:700 11.5px/1.3 var(--sans);font-stretch:85%;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);vertical-align:bottom}
+.cmp tbody th{width:34%;font-weight:600;color:var(--ink)}
+.cmp .trk{display:flex;align-items:center;min-height:22px;padding-right:3.6em;border-left:1px solid var(--muted)}
+.cmp .bar{flex:none;height:14px;border-radius:0 4px 4px 0;background:var(--teal);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cmp .mkt .bar{background:var(--bar-mkt)}
+.cmp .val{flex:none;margin-left:6px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media screen and (max-width:599.98px){ .cmp{font-size:13px} .cmp th,.cmp td{padding-right:6px} .cmp thead th{font-size:10.5px} .cmp tbody th{width:32%} .cmp .trk{padding-right:4.4em} }
 .fig figcaption{margin-top:8px;font:13.5px/1.5 var(--sans);font-stretch:85%;color:var(--text)}
 .fig figcaption b{color:var(--ink)}
 .fig figcaption .src{display:block;font-size:12px;color:var(--muted)}
@@ -387,6 +388,14 @@ html:lang(zh-Hant) .contact-lede{line-height:1.55;max-width:22em}
   .kpis dt{font-size:7pt}
   .fig{display:grid;grid-template-columns:58mm minmax(0,1fr);gap:6mm;align-items:end;margin-top:6pt;break-inside:avoid}
   .fig figcaption{margin:0;font-size:8pt}
+  .fig.cmpfig{grid-template-columns:108mm minmax(0,1fr);align-items:center}
+  .fig figcaption .src{font-size:7pt}
+  .cmp{font-size:8pt}
+  .cmp tbody th{width:43%;white-space:nowrap}
+  .cmp th,.cmp td{padding:2pt 6pt 2pt 0}
+  .cmp thead th{font-size:6.5pt}
+  .cmp .trk{min-height:0;padding-right:4.6em}
+  .cmp .bar{height:6.5pt;border-radius:0 2pt 2pt 0}
   .tbl-wrap{margin-top:8pt;break-inside:avoid}
   .tbl{font-size:8pt}
   .tbl td{padding:3pt 6pt}
@@ -533,9 +542,9 @@ html:lang(zh-Hant) .line{font-weight:600;font-size:clamp(1.05rem,1.8vw,1.3rem);l
             <tr><th><span data-l="en">Degree</span><span data-l="zh" lang="zh-Hant">學位</span></th><td><span data-l="en">MBA, Banking &amp; Finance, Tamkang (exp. June 2027)</span><span data-l="zh" lang="zh-Hant">淡江大學財務金融學系碩士班（預計 2027 年 6 月畢業）</span></td></tr>
             <tr><th><span data-l="en">Average</span><span data-l="zh" lang="zh-Hant">學業平均</span></th><td class="num">95.33 / 100</td></tr>
             <tr><th><span data-l="en">Bachelor</span><span data-l="zh" lang="zh-Hant">學士</span></th><td><span data-l="en">Computer Science, BINUS · GPA 3.51</span><span data-l="zh" lang="zh-Hant">BINUS 大學資訊科學 · GPA 3.51</span></td></tr>
-            <tr><th><span data-l="en">Award</span><span data-l="zh" lang="zh-Hant">獲獎</span></th><td><span data-l="en">Finalist, Taipei Exchange competition</span><span data-l="zh" lang="zh-Hant">櫃買中心證券投資營決賽入圍</span></td></tr>
+            <tr><th><span data-l="en">Awards</span><span data-l="zh" lang="zh-Hant">獲獎</span></th><td><span data-l="en">Finalist, Taipei Exchange competition · Excellent Teaching Assistant (2026)</span><span data-l="zh" lang="zh-Hant">櫃買中心證券投資營決賽入圍 · 優良教學助理（2026）</span></td></tr>
             <tr><th><span data-l="en">TOEIC</span><span data-l="zh" lang="zh-Hant">多益</span></th><td class="num">985 / 990</td></tr>
-            <tr><th><span data-l="en">Languages</span><span data-l="zh" lang="zh-Hant">語言</span></th><td><span data-l="en">English · Indonesian (native) · Mandarin (A2–B1)</span><span data-l="zh" lang="zh-Hant">英語 · 印尼語（母語）· 中文（A2–B1）</span></td></tr>
+            <tr><th><span data-l="en">Languages</span><span data-l="zh" lang="zh-Hant">語言</span></th><td><span data-l="en">English (fluent) · Indonesian (native) · Mandarin (A2–B1)</span><span data-l="zh" lang="zh-Hant">英語（流利）· 印尼語（母語）· 中文（A2–B1）</span></td></tr>
             <tr><th>CFA</th><td><span data-l="en">Level I planned, Nov 2027</span><span data-l="zh" lang="zh-Hant">預計 2027 年 11 月應考 Level I</span></td></tr>
           </tbody>
         </table>
@@ -550,7 +559,7 @@ html:lang(zh-Hant) .line{font-weight:600;font-size:clamp(1.05rem,1.8vw,1.3rem);l
         <ol class="points">
           <li><span><span data-l="en"><strong>Hands-on finance operations.</strong> Two years at a B2B supplier: tracking receivables, matching invoices to purchase orders and delivery documents, and preparing monthly reports in Excel.</span><span data-l="zh" lang="zh-Hant"><strong>具實務財務營運經驗。</strong>曾於 B2B 供應商任職兩年：追蹤應收帳款、核對發票與採購單及出貨單，並以 Excel 編製每月報表。</span></span></li>
           <li><span><span data-l="en"><strong>Quantitative analysis in Excel.</strong> Compiled data on <mark>302 stocks</mark><sup class="fn"><a href="#fn1" id="r1a" aria-label="Note 1">1</a></sup> and screened them to 15; built covariance matrices, CAPM and downside beta, and a Solver model to benchmark the team’s Monte Carlo weights.</span><span data-l="zh" lang="zh-Hant"><strong>以 Excel 進行量化分析。</strong>整理 <mark>302 檔個股</mark><sup class="fn"><a href="#fn1" aria-label="附註 1">1</a></sup>資料並篩選至 15 檔；建立共變異數矩陣、CAPM 與下方風險 Beta，並以規劃求解建立模型，作為團隊蒙地卡羅權重的對照基準。</span></span></li>
-          <li><span><span data-l="en"><strong>Communicates numbers clearly.</strong> Teaches statistics in English to about 170 banking and finance undergraduates. Speaks English, Indonesian (native) and conversational Mandarin.</span><span data-l="zh" lang="zh-Hant"><strong>能清楚溝通數據。</strong>以英語為約 170 位財金系大學部學生講授統計學；能說英語、印尼語（母語）及日常會話程度的中文。</span></span></li>
+          <li><span><span data-l="en"><strong>Communicates numbers clearly.</strong> Teaches statistics in English to about 170 banking and finance undergraduates. Speaks fluent English, Indonesian (native) and conversational Mandarin.</span><span data-l="zh" lang="zh-Hant"><strong>能清楚溝通數據。</strong>以英語為約 170 位財金系大學部學生講授統計學；能說流利英語、印尼語（母語）及日常會話程度的中文。</span></span></li>
         </ol>
       </section>
 
@@ -576,6 +585,7 @@ html:lang(zh-Hant) .line{font-weight:600;font-size:clamp(1.05rem,1.8vw,1.3rem);l
               <h3 class="role"><span data-l="en">Teaching Assistant, Statistics</span><span data-l="zh" lang="zh-Hant">教學助理｜統計學</span></h3>
               <p class="org"><span data-l="en">Tamkang University</span><span data-l="zh" lang="zh-Hant">淡江大學</span></p>
               <ul class="bul">
+                <li class="print-hide"><span data-l="en">Received the Excellent Teaching Assistant award for the second semester of the 2025–2026 academic year.</span><span data-l="zh" lang="zh-Hant">獲頒 114 學年度第 2 學期優良教學助理。</span></li>
                 <li><span data-l="en">Lead weekly one-hour statistics sessions in English for approximately 170 Banking and Finance undergraduates, and cover the professor’s classes when needed.</span><span data-l="zh" lang="zh-Hant">每週以英語獨立帶領一小時統計學課程，授課對象為約 170 位財務金融學系大學部學生，並於教授無法授課時代課。</span></li>
                 <li><span data-l="en">Build quizzes, worked solutions, and grading rubrics; tutor students in groups and one-on-one outside scheduled classes.</span><span data-l="zh" lang="zh-Hant">設計小考、詳解與評分標準，並於課後提供小組及個別輔導。</span></li>
                 <li><span data-l="en">Track assessment results in Excel and report class averages, pass rates, and question-level performance.</span><span data-l="zh" lang="zh-Hant">以 Excel 維護完整評量紀錄，彙整班級平均、及格率與逐題答題表現。</span></li>
@@ -624,11 +634,22 @@ html:lang(zh-Hant) .line{font-weight:600;font-size:clamp(1.05rem,1.8vw,1.3rem);l
             <div><dt><span data-l="en">Annualized return, out-of-sample backtest</span><span data-l="zh" lang="zh-Hant">樣本外回測年化報酬率</span></dt><dd><span data-l="en">&gt;140%</span><span data-l="zh" lang="zh-Hant">逾 140%</span><sup class="fn"><a href="#fn2" id="r2a" aria-label="Note 2">2</a></sup></dd></div>
           </dl>
 
-          <figure class="fig">
-            <svg viewBox="0 0 640 250" class="chart" role="img" aria-label="Line chart: TPEx index from January 2023 (182.5) to December 2025 (274.5), up 50%." data-label-en="Line chart: TPEx index from January 2023 (182.5) to December 2025 (274.5), up 50%." data-label-zh="折線圖：櫃買指數由 2023 年 1 月的 182.5 上升至 2025 年 12 月的 274.5，累計上漲 50%。"><line x1="46" x2="600" y1="210.0" y2="210.0" class="g"/><text x="38" y="214.0" text-anchor="end" class="t">150</text><line x1="46" x2="600" y1="146.0" y2="146.0" class="g"/><text x="38" y="150.0" text-anchor="end" class="t">200</text><line x1="46" x2="600" y1="82.0" y2="82.0" class="g"/><text x="38" y="86.0" text-anchor="end" class="t">250</text><line x1="46" x2="600" y1="18.0" y2="18.0" class="g"/><text x="38" y="22.0" text-anchor="end" class="t">300</text><line x1="46.0" x2="46.0" y1="210" y2="215" class="g"/><text x="46.0" y="229" class="t">2023</text><line x1="229.6" x2="229.6" y1="210" y2="215" class="g"/><text x="229.6" y="229" class="t">2024</text><line x1="415.6" x2="415.6" y1="210" y2="215" class="g"/><text x="415.6" y="229" class="t">2025</text><path d="M46.0,168.4 L48.3,164.3 L50.6,160.7 L52.9,161.6 L55.2,152.7 L57.5,145.8 L59.8,142.6 L62.1,146.7 L64.4,143.3 L66.7,138.9 L69.1,138.5 L71.4,135.7 L73.7,130.9 L76.0,139.1 L78.3,142.1 L80.6,135.5 L82.9,128.6 L85.2,132.8 L87.5,130.4 L89.8,125.9 L92.1,125.1 L94.4,124.0 L96.7,133.3 L99.0,138.4 L101.3,131.5 L103.6,129.3 L105.9,138.7 L108.2,137.1 L110.5,133.8 L112.8,129.9 L115.2,125.5 L117.5,124.6 L119.8,121.3 L122.1,117.4 L124.4,116.1 L126.7,115.3 L129.0,119.4 L131.3,117.1 L133.6,112.5 L135.9,118.1 L138.2,118.9 L140.5,113.8 L142.8,114.7 L145.1,116.7 L147.4,115.5 L149.7,126.3 L152.0,125.5 L154.3,132.9 L156.6,136.3 L159.0,135.4 L161.3,134.6 L163.6,134.3 L165.9,128.5 L168.2,124.9 L170.5,130.4 L172.8,122.1 L175.1,125.2 L177.4,129.1 L179.7,130.0 L182.0,127.1 L184.3,125.6 L186.6,125.2 L188.9,131.3 L191.2,132.2 L193.5,132.9 L195.8,133.6 L198.1,126.6 L200.4,120.7 L202.7,122.5 L205.1,118.4 L207.4,115.0 L209.7,111.9 L212.0,106.5 L214.3,103.7 L216.6,106.5 L218.9,103.3 L221.2,101.4 L223.5,104.6 L225.8,105.0 L228.1,102.6 L230.4,106.3 L232.7,106.9 L235.0,105.4 L237.3,104.8 L239.6,107.4 L241.9,101.1 L244.2,99.8 L246.5,98.2 L248.9,91.6 L251.2,87.8 L253.5,86.4 L255.8,82.7 L258.1,78.0 L260.4,85.3 L262.7,83.0 L265.0,82.5 L267.3,79.2 L269.6,83.9 L271.9,79.3 L274.2,75.7 L276.5,74.4 L278.8,78.8 L281.1,81.1 L283.4,95.7 L285.7,87.9 L288.0,81.7 L290.3,81.1 L292.6,85.0 L295.0,84.1 L297.3,80.5 L299.6,79.5 L301.9,70.0 L304.2,72.0 L306.5,69.9 L308.8,67.5 L311.1,60.3 L313.4,58.1 L315.7,59.5 L318.0,57.1 L320.3,48.5 L322.6,42.8 L324.9,43.7 L327.2,45.2 L329.5,47.5 L331.8,59.5 L334.1,64.9 L336.4,72.0 L338.8,84.8 L341.1,74.9 L343.4,66.3 L345.7,56.3 L348.0,54.2 L350.3,53.0 L352.6,53.1 L354.9,67.7 L357.2,74.3 L359.5,63.7 L361.8,59.3 L364.1,61.0 L366.4,56.0 L368.7,59.3 L371.0,59.0 L373.3,55.4 L375.6,58.1 L377.9,51.2 L380.2,60.3 L382.5,62.9 L384.9,62.7 L387.2,62.1 L389.5,74.1 L391.8,73.9 L394.1,69.7 L396.4,75.1 L398.7,72.0 L401.0,64.9 L403.3,71.5 L405.6,75.2 L407.9,75.4 L410.2,76.6 L412.5,72.8 L414.8,74.5 L417.1,75.2 L419.4,81.0 L421.7,87.8 L424.0,84.5 L426.3,78.2 L428.7,81.7 L431.0,77.4 L433.3,75.5 L435.6,68.2 L437.9,64.8 L440.2,66.4 L442.5,73.2 L444.8,72.7 L447.1,79.3 L449.4,81.0 L451.7,76.3 L454.0,80.0 L456.3,91.0 L458.6,98.2 L460.9,165.0 L463.2,135.0 L465.5,130.5 L467.8,141.3 L470.1,124.3 L472.4,120.4 L474.8,118.6 L477.1,115.9 L479.4,105.7 L481.7,111.3 L484.0,108.9 L486.3,112.4 L488.6,117.8 L490.9,111.1 L493.2,106.6 L495.5,106.1 L497.8,105.3 L500.1,112.3 L502.4,103.5 L504.7,104.8 L507.0,105.5 L509.3,106.6 L511.6,106.8 L513.9,100.4 L516.2,109.2 L518.6,104.1 L520.9,105.7 L523.2,98.6 L525.5,95.1 L527.8,90.5 L530.1,84.1 L532.4,87.5 L534.7,81.6 L537.0,75.6 L539.3,77.1 L541.6,69.5 L543.9,73.6 L546.2,70.1 L548.5,65.0 L550.8,63.0 L553.1,67.3 L555.4,64.5 L557.7,62.6 L560.0,68.5 L562.3,65.0 L564.7,65.7 L567.0,64.0 L569.3,61.9 L571.6,66.5 L573.9,73.4 L576.2,74.0 L578.5,86.2 L580.8,81.6 L583.1,71.5 L585.4,70.3 L587.7,68.4 L590.0,63.2 L592.3,62.6 L594.6,70.0 L596.9,59.3 L599.2,52.8 L600.0,50.6 L600.0,210 L46,210 Z" class="a"/><path d="M46.0,168.4 L48.3,164.3 L50.6,160.7 L52.9,161.6 L55.2,152.7 L57.5,145.8 L59.8,142.6 L62.1,146.7 L64.4,143.3 L66.7,138.9 L69.1,138.5 L71.4,135.7 L73.7,130.9 L76.0,139.1 L78.3,142.1 L80.6,135.5 L82.9,128.6 L85.2,132.8 L87.5,130.4 L89.8,125.9 L92.1,125.1 L94.4,124.0 L96.7,133.3 L99.0,138.4 L101.3,131.5 L103.6,129.3 L105.9,138.7 L108.2,137.1 L110.5,133.8 L112.8,129.9 L115.2,125.5 L117.5,124.6 L119.8,121.3 L122.1,117.4 L124.4,116.1 L126.7,115.3 L129.0,119.4 L131.3,117.1 L133.6,112.5 L135.9,118.1 L138.2,118.9 L140.5,113.8 L142.8,114.7 L145.1,116.7 L147.4,115.5 L149.7,126.3 L152.0,125.5 L154.3,132.9 L156.6,136.3 L159.0,135.4 L161.3,134.6 L163.6,134.3 L165.9,128.5 L168.2,124.9 L170.5,130.4 L172.8,122.1 L175.1,125.2 L177.4,129.1 L179.7,130.0 L182.0,127.1 L184.3,125.6 L186.6,125.2 L188.9,131.3 L191.2,132.2 L193.5,132.9 L195.8,133.6 L198.1,126.6 L200.4,120.7 L202.7,122.5 L205.1,118.4 L207.4,115.0 L209.7,111.9 L212.0,106.5 L214.3,103.7 L216.6,106.5 L218.9,103.3 L221.2,101.4 L223.5,104.6 L225.8,105.0 L228.1,102.6 L230.4,106.3 L232.7,106.9 L235.0,105.4 L237.3,104.8 L239.6,107.4 L241.9,101.1 L244.2,99.8 L246.5,98.2 L248.9,91.6 L251.2,87.8 L253.5,86.4 L255.8,82.7 L258.1,78.0 L260.4,85.3 L262.7,83.0 L265.0,82.5 L267.3,79.2 L269.6,83.9 L271.9,79.3 L274.2,75.7 L276.5,74.4 L278.8,78.8 L281.1,81.1 L283.4,95.7 L285.7,87.9 L288.0,81.7 L290.3,81.1 L292.6,85.0 L295.0,84.1 L297.3,80.5 L299.6,79.5 L301.9,70.0 L304.2,72.0 L306.5,69.9 L308.8,67.5 L311.1,60.3 L313.4,58.1 L315.7,59.5 L318.0,57.1 L320.3,48.5 L322.6,42.8 L324.9,43.7 L327.2,45.2 L329.5,47.5 L331.8,59.5 L334.1,64.9 L336.4,72.0 L338.8,84.8 L341.1,74.9 L343.4,66.3 L345.7,56.3 L348.0,54.2 L350.3,53.0 L352.6,53.1 L354.9,67.7 L357.2,74.3 L359.5,63.7 L361.8,59.3 L364.1,61.0 L366.4,56.0 L368.7,59.3 L371.0,59.0 L373.3,55.4 L375.6,58.1 L377.9,51.2 L380.2,60.3 L382.5,62.9 L384.9,62.7 L387.2,62.1 L389.5,74.1 L391.8,73.9 L394.1,69.7 L396.4,75.1 L398.7,72.0 L401.0,64.9 L403.3,71.5 L405.6,75.2 L407.9,75.4 L410.2,76.6 L412.5,72.8 L414.8,74.5 L417.1,75.2 L419.4,81.0 L421.7,87.8 L424.0,84.5 L426.3,78.2 L428.7,81.7 L431.0,77.4 L433.3,75.5 L435.6,68.2 L437.9,64.8 L440.2,66.4 L442.5,73.2 L444.8,72.7 L447.1,79.3 L449.4,81.0 L451.7,76.3 L454.0,80.0 L456.3,91.0 L458.6,98.2 L460.9,165.0 L463.2,135.0 L465.5,130.5 L467.8,141.3 L470.1,124.3 L472.4,120.4 L474.8,118.6 L477.1,115.9 L479.4,105.7 L481.7,111.3 L484.0,108.9 L486.3,112.4 L488.6,117.8 L490.9,111.1 L493.2,106.6 L495.5,106.1 L497.8,105.3 L500.1,112.3 L502.4,103.5 L504.7,104.8 L507.0,105.5 L509.3,106.6 L511.6,106.8 L513.9,100.4 L516.2,109.2 L518.6,104.1 L520.9,105.7 L523.2,98.6 L525.5,95.1 L527.8,90.5 L530.1,84.1 L532.4,87.5 L534.7,81.6 L537.0,75.6 L539.3,77.1 L541.6,69.5 L543.9,73.6 L546.2,70.1 L548.5,65.0 L550.8,63.0 L553.1,67.3 L555.4,64.5 L557.7,62.6 L560.0,68.5 L562.3,65.0 L564.7,65.7 L567.0,64.0 L569.3,61.9 L571.6,66.5 L573.9,73.4 L576.2,74.0 L578.5,86.2 L580.8,81.6 L583.1,71.5 L585.4,70.3 L587.7,68.4 L590.0,63.2 L592.3,62.6 L594.6,70.0 L596.9,59.3 L599.2,52.8 L600.0,50.6" class="l"/><circle cx="46.0" cy="168.4" r="3.5" class="p"/><circle cx="600.0" cy="50.6" r="3.5" class="p"/><text x="54.0" y="184.4" class="v">182.5</text><text x="594.0" y="40.6" text-anchor="end" class="v">274.5</text></svg>
+          <figure class="fig cmpfig">
+            <table class="cmp">
+              <thead><tr>
+                <th scope="col"><span data-l="en">Strategy</span><span data-l="zh" lang="zh-Hant">策略</span></th>
+                <th scope="col"><span data-l="en">Return per year</span><span data-l="zh" lang="zh-Hant">年化報酬率</span></th>
+                <th scope="col"><span data-l="en">Max drawdown</span><span data-l="zh" lang="zh-Hant">最大回撤</span></th>
+              </tr></thead>
+              <tbody>
+                <tr class="mkt"><th scope="row"><span data-l="en">TPEx index (market)</span><span data-l="zh" lang="zh-Hant">櫃買指數（大盤）</span></th><td><span class="trk"><span class="bar" style="width:28.94%"></span><span class="val">43.4%</span></span></td><td><span class="trk"><span class="bar" style="width:74.70%"></span><span class="val">−29.9%</span></span></td></tr>
+                <tr><th scope="row"><span data-l="en">Monte Carlo weights, fixed</span><span data-l="zh" lang="zh-Hant">蒙地卡羅權重（固定）</span></th><td><span class="trk"><span class="bar" style="width:52.81%"></span><span class="val">79.2%</span></span></td><td><span class="trk"><span class="bar" style="width:67.15%"></span><span class="val">−26.9%</span></span></td></tr>
+                <tr><th scope="row"><span data-l="en">Monte Carlo + momentum overlay</span><span data-l="zh" lang="zh-Hant">蒙地卡羅 + 動能策略</span></th><td><span class="trk"><span class="bar" style="width:97.43%"></span><span class="val">146.1%</span></span></td><td><span class="trk"><span class="bar" style="width:91.00%"></span><span class="val">−36.4%</span></span></td></tr>
+              </tbody>
+            </table>
             <figcaption>
-              <span data-l="en"><b>Figure 1 · The hurdle.</b> TPEx index, Jan 2023 – Dec 2025: +50% in total, 14.6% a year. The team used this as its target return.<span class="src">Source: TPEx daily closes, team dataset.</span></span>
-              <span data-l="zh" lang="zh-Hant"><b>圖 1 · 門檻報酬。</b>櫃買指數 2023 年 1 月至 2025 年 12 月：累計上漲 50%，年化 14.6%。團隊以此作為目標報酬率。<span class="src">資料來源：櫃買指數每日收盤價，團隊資料集。</span></span>
+              <span data-l="en"><b>Figure 1 · Same period, same market.</b> Out-of-sample test, Jan 2025 – Jun 2026: the TPEx index against the team’s two Monte Carlo portfolios. Simulated, not live trading.<span class="src">Source: team backtest results, final competition presentation.</span></span>
+              <span data-l="zh" lang="zh-Hant"><b>圖 1 · 同一期間、同一市場。</b>樣本外測試（2025 年 1 月至 2026 年 6 月）：櫃買指數與團隊兩種蒙地卡羅投資組合的比較。模擬回測，非實際交易。<span class="src">資料來源：團隊回測結果，決賽簡報。</span></span>
             </figcaption>
           </figure>
 
@@ -694,7 +715,7 @@ html:lang(zh-Hant) .line{font-weight:600;font-size:clamp(1.05rem,1.8vw,1.3rem);l
           <tbody>
             <tr><th scope="row"><span data-l="en">Finance &amp; analysis</span><span data-l="zh" lang="zh-Hant">財務與分析</span></th><td><span data-l="en">Portfolio optimization &amp; risk modeling · Accounts receivable tracking · Invoice verification &amp; matching · Excel reporting · Statistical analysis · Data analysis · Quantitative problem solving · Research &amp; report writing</span><span data-l="zh" lang="zh-Hant">投資組合最佳化與風險建模 · 應收帳款追蹤 · 發票核對與比對 · Excel 報表編製 · 統計分析 · 數據分析 · 量化問題解決 · 研究與報告撰寫</span></td></tr>
             <tr><th scope="row"><span data-l="en">Technical</span><span data-l="zh" lang="zh-Hant">技術能力</span></th><td><span data-l="en">SQL · Front-end development · UI/UX design · Project coordination</span><span data-l="zh" lang="zh-Hant">SQL · 前端開發 · UI/UX 設計 · 專案協調</span></td></tr>
-            <tr class="print-hide"><th scope="row"><span data-l="en">Languages</span><span data-l="zh" lang="zh-Hant">語言能力</span></th><td><span data-l="en">English <small>(TOEIC 985 / 990)</small> · Indonesian <small>(native)</small> · Mandarin Chinese <small>(conversational, CEFR A2–B1)</small></span><span data-l="zh" lang="zh-Hant">英語 <small>（多益 985／990）</small> · 印尼語 <small>（母語）</small> · 中文 <small>（日常會話，CEFR A2–B1）</small></span></td></tr>
+            <tr class="print-hide"><th scope="row"><span data-l="en">Languages</span><span data-l="zh" lang="zh-Hant">語言能力</span></th><td><span data-l="en">English <small>(fluent, TOEIC 985 / 990)</small> · Indonesian <small>(native)</small> · Mandarin Chinese <small>(conversational, CEFR A2–B1)</small></span><span data-l="zh" lang="zh-Hant">英語 <small>（流利，多益 985／990）</small> · 印尼語 <small>（母語）</small> · 中文 <small>（日常會話，CEFR A2–B1）</small></span></td></tr>
             <tr><th scope="row"><span data-l="en">Tools</span><span data-l="zh" lang="zh-Hant">工具</span></th><td><span data-l="en">Microsoft Excel <small>(Solver, matrix functions)</small> · Figma</span><span data-l="zh" lang="zh-Hant">Microsoft Excel <small>（規劃求解、矩陣函數）</small> · Figma</span></td></tr>
           </tbody>
         </table>
@@ -731,6 +752,7 @@ html:lang(zh-Hant) .line{font-weight:600;font-size:clamp(1.05rem,1.8vw,1.3rem);l
         <h3 class="sub-h print-hide"><span data-l="en">Certifications &amp; honors</span><span data-l="zh" lang="zh-Hant">證照與榮譽</span></h3>
         <ul class="honors reveal print-hide">
           <li><strong><span data-l="en">Taipei Exchange Online Securities Investment Camp</span><span data-l="zh" lang="zh-Hant">櫃買中心（Taipei Exchange）線上證券投資營</span></strong><span data-l="en">: Finalist Excellence Award (Certificate of Commendation); Group Leader</span><span data-l="zh" lang="zh-Hant">：決賽入圍優異獎（獎狀）；擔任組長</span></li>
+          <li><strong><span data-l="en">Excellent Teaching Assistant</span><span data-l="zh" lang="zh-Hant">優良教學助理</span></strong><span data-l="en">: Tamkang University, second semester of the 2025–2026 academic year</span><span data-l="zh" lang="zh-Hant">：淡江大學，114 學年度第 2 學期</span></li>
           <li><strong><span data-l="en">TOEIC</span><span data-l="zh" lang="zh-Hant">多益（TOEIC）</span></strong><span data-l="en">: 985 / 990</span><span data-l="zh" lang="zh-Hant">：985／990</span></li>
           <li><strong><span data-l="en">CFA Program</span><span data-l="zh" lang="zh-Hant">CFA 特許財務分析師</span></strong><span data-l="en">: preparing for the Level I exam (planned for November 2027)</span><span data-l="zh" lang="zh-Hant">：準備 Level I 考試（預計 2027 年 11 月應考）</span></li>
         </ul>
